@@ -439,3 +439,15 @@ html{scrollbar-gutter:stable}
     }
   }
 }
+
+/* Keep the two résumé controls the same size throughout a download. */
+.hero-actions .resume-button{padding-inline:6px}
+.resume-label{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.resume-button:disabled{color:var(--accent);border-color:var(--accent);transform:none}
+.resume-button[aria-busy=true]{cursor:progress;font-size:14px}
+.resume-label i{width:15px;height:15px;border-radius:50%;border:2px solid #55efcd40;border-top-color:currentColor;animation:shot-spin .8s linear infinite}
+@media(max-width:760px){
+  .resume-button[aria-busy=true]{font-size:12px}
+  .resume-button[aria-busy=true] .resume-label{gap:4px}
+  .resume-label i{width:12px;height:12px}
+}

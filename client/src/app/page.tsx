@@ -1,3 +1,4 @@
+import { ResumeButton, ResumeProvider } from "@/components/resume-download";
 import { BackToTop } from "@/components/back-to-top";
 import { CopyGuard } from "@/components/copy-guard";
 import { Motion } from "@/components/motion";
@@ -20,6 +21,7 @@ export default function Home() {
       "@context": "https://schema.org", "@type": "Person", name: person.name,
       sameAs: [person.github, person.linkedin], email: person.email,
     }).replace(/</g, "\u003c") }}/>
+    <ResumeProvider>
     <main id="main">
       <Hero/>
       <section id="work" className="section shell work-section" aria-labelledby="work-title">
@@ -51,11 +53,12 @@ export default function Home() {
         <div className="shell">
         <p className="eyebrow section-kicker"><span/> Contact</p><h2 id="contact-title">Have a project in mind?<br/><span className="accent">Let’s talk.</span></h2>
         <p>I’d love to hear about software engineering roles, collaborations, or a problem you’re working on.</p>
-        <div className="hero-actions"><a className="button primary" href={`mailto:${person.email}`}><span>Email me</span><Icon name="mail"/></a><a className="button secondary" href={person.resume} download><span>Résumé</span><Icon name="download"/></a></div>
+        <div className="hero-actions"><a className="button primary" href={`mailto:${person.email}`}><span>Email me</span><Icon name="mail"/></a><ResumeButton/></div>
         <div className="contact-links"><a href={`mailto:${person.email}`}>{person.email}</a><a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="arrow" size={14}/></a><a href={person.github} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" size={14}/></a></div>
         </div>
       </section>
     </main>
+    </ResumeProvider>
     <BackToTop/>
     <footer className="site-footer"><div className="shell footer-inner"><span>© {new Date().getFullYear()} {person.name}</span><a href="#top">Back to top ↑</a></div></footer>
   </div>;

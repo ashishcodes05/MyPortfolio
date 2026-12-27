@@ -1,3 +1,4 @@
+import { ResumeButton } from "@/components/resume-download";
 import Image from "next/image";
 import { person } from "@/data/portfolio";
 import { Icon } from "./icon";
@@ -37,7 +38,7 @@ export function Hero() {
         <p className="hero-description">I build full-stack applications and explore distributed systems. I’m a final-year CSE student at <strong>IIIT Bhubaneswar</strong>.</p>
         <div className="hero-actions">
           <a className="button primary" href="#work"><span>View projects</span><Icon name="down"/></a>
-          <a className="button secondary" href={person.resume} download><span>Résumé</span><Icon name="download"/></a>
+          <ResumeButton/>
         </div>
         <div className="hero-socials">
           <a href={person.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Icon name="github" size={21}/></a>
