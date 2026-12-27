@@ -143,6 +143,11 @@ h2{font-size:clamp(40px,5vw,72px);letter-spacing:-.065em}
 .preview-blog{background:linear-gradient(120deg,#286389,#94d9f7)}
 
 .browser-shot{width:89%;margin-block:clamp(16px,2.5vw,38px);border:1px solid #ffffff35;border-radius:10px;overflow:hidden;box-shadow:0 16px 48px #03131c66;transition:transform .38s cubic-bezier(.22,.68,.28,1)}
+.shot-frame{display:grid;place-items:center;position:relative;overflow:hidden}
+.shot-frame img,.shot-status{grid-area:1/1}
+.shot-status{position:absolute;display:flex;align-items:center;gap:9px;padding:8px 14px;border-radius:24px;background:#071621ed;color:#edfaff;font:500 13px var(--display);box-shadow:0 2px 14px #0003}
+.shot-frame[aria-busy=true] .shot-status:before{content:"";width:12px;height:12px;border:2px solid #55efcd44;border-top-color:#55efcd;border-radius:50%;animation:shot-spin .85s linear infinite}
+@keyframes shot-spin{to{transform:rotate(360deg)}}
 .browser-shot img{display:block;width:100%;height:auto}
 .browser-bar{display:flex;align-items:center;gap:5px;padding:8px 12px;background:#11212e;color:#c5d3da;font:11px var(--body)}
 .browser-bar i{background:#647e87;width:6px;height:6px;border-radius:50%}
